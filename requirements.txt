@@ -1,0 +1,11 @@
+# Translation packages
+# Note: Using googletrans 3.1.0a0 instead of 4.0.2 due to Python 3.13+ compatibility
+# googletrans 4.0.2 requires httpx 0.13.3 which uses the 'cgi' module (removed in Python 3.13)
+# All modules use deep_translator + langdetect for full Python 3.13+ support
+googletrans==3.1.0a0
+deep-translator==1.11.4
+langdetect==1.0.9
+
+# Dependencies
+requests>=2.31.0
+beautifulsoup4>=4.12.0
