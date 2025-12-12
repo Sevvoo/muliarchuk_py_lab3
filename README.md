@@ -1,8 +1,10 @@
 # Лабораторна робота №3 - Модулі і пакети
 
-**Студент:** Мулярчук Сергій Сергійович
+**Студент:** Мулярчук Сергій Сергійович  
 **Тема:** Модулі і пакети  
-**Мета:** Вивчення роботи з модулями, пакетами та інструментами перекладу тексту в Python
+**Мета:** Вивчення роботи з модулями, пакетами та інструментами перекладу тексту в Python  
+**Віртуальне середовище:** muliarchuk  
+**Docker контейнер:** muliarchuk (Python 3.12)
 
 ## Структура проекту
 
@@ -15,17 +17,18 @@ muliarchuk_py_lab3/
 │   ├── gtrans3_module.py       # Модуль з deep_translator (Python >= 3.13)
 │   └── deeptr_module.py        # Модуль з deep_translator + langdetect
 │
-├── gtrans4.py                  # Демонстрація gtrans_module
-├── gtrans3.py                  # Демонстрація gtrans3_module
+├── gtrans4.py                  # Демонстрація gtrans_module (googletrans 4.0.x)
+├── gtrans3.py                  # Демонстрація gtrans3_module (Python >= 3.13)
 ├── deeptr.py                   # Демонстрація deeptr_module
-├── filetr.py                   # Програма перекладу з файлу
+├── filetr.py                   # Програма перекладу з файлу з конфігурацією
 │
 ├── config.json                 # Конфігураційний файл
-├── input_text.txt              # Вхідний текст для перекладу
+├── input_text.txt              # Вхідний текст для перекладу (>600 символів)
 │
-├── requirements.txt            # Залежності проекту
-├── .gitignore                  # Виключення файлів з git
+├── requirements.txt            # Залежності (googletrans 4.0.x, deep_translator)
 ├── Dockerfile                  # Docker контейнер для Python 3.12
+├── run_demo.ps1                # Скрипт автодемонстрації
+├── SCREENSHOT_INSTRUCTIONS.md  # Інструкції для скріншотів
 └── README.md                   # Цей файл
 ```
 

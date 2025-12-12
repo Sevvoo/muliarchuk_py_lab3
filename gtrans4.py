@@ -1,9 +1,10 @@
 from translator_package import gtrans_module
+import sys
 
 def main():
     print("=" * 60)
-    print("Demonstration of gtrans_module (deep_translator + langdetect)")
-    print("Note: Using deep_translator for Python 3.13+ compatibility")
+    print("Demonstration of gtrans_module (googletrans 4.0.x)")
+    print(f"Python version: {sys.version}")
     print("=" * 60)
     print()
     

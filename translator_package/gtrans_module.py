@@ -1,44 +1,65 @@
-from deep_translator import GoogleTranslator
-from deep_translator.constants import GOOGLE_LANGUAGES_TO_CODES
-from langdetect import detect_langs
+from googletrans import Translator, LANGUAGES
 from typing import Optional
 
 
 def TransLate(text: str, scr: str, dest: str) -> str:
+    """
+    Translate text using googletrans 4.0.x
+    text - text to translate
+    scr - source language code or name (or 'auto')
+    dest - destination language code or name
+    """
     try:
+        translator = Translator()
+        
         # Convert language names to codes if needed
         src_code = scr.lower()
-        if scr.lower() != 'auto':
-            if scr.lower() in GOOGLE_LANGUAGES_TO_CODES.values():
-                src_code = scr.lower()
-            elif scr.lower() in GOOGLE_LANGUAGES_TO_CODES:
-                src_code = GOOGLE_LANGUAGES_TO_CODES[scr.lower()]
+        if src_code != 'auto':
+            if src_code in LANGUAGES:
+                src_code = src_code
             else:
-                return f"Error: Source language '{scr}' not found"
+                # Try to find by name
+                found = False
+                for code, name in LANGUAGES.items():
+                    if name.lower() == src_code:
+                        src_code = code
+                        found = True
+                        break
+                if not found:
+                    return f"Error: Source language '{scr}' not found"
         
         dest_code = dest.lower()
-        if dest.lower() in GOOGLE_LANGUAGES_TO_CODES.values():
-            dest_code = dest.lower()
-        elif dest.lower() in GOOGLE_LANGUAGES_TO_CODES:
-            dest_code = GOOGLE_LANGUAGES_TO_CODES[dest.lower()]
+        if dest_code in LANGUAGES:
+            dest_code = dest_code
         else:
-            return f"Error: Destination language '{dest}' not found"
+            # Try to find by name
+            found = False
+            for code, name in LANGUAGES.items():
+                if name.lower() == dest_code:
+                    dest_code = code
+                    found = True
+                    break
+            if not found:
+                return f"Error: Destination language '{dest}' not found"
         
-        translator = GoogleTranslator(source=src_code, target=dest_code)
-        result = translator.translate(text)
-        return result
+        result = translator.translate(text, src=src_code, dest=dest_code)
+        return result.text
     except Exception as e:
         return f"Error: {str(e)}"
 
 
 def LangDetect(text: str, set: str = "all") -> str:
+    """
+    Detect language of text using googletrans 4.0.x
+    text - text to analyze
+    set - "lang", "confidence", or "all"
+    """
     try:
-        detected = detect_langs(text)
-        if not detected:
-            return "Error: Could not detect language"
+        translator = Translator()
+        detected = translator.detect(text)
         
-        lang = detected[0].lang
-        confidence = detected[0].prob
+        lang = detected.lang
+        confidence = detected.confidence
         
         if set == "lang":
             return lang
@@ -53,19 +74,21 @@ def LangDetect(text: str, set: str = "all") -> str:
 
 
 def CodeLang(lang: str) -> str:
+    """
+    Convert language name to code or code to name
+    lang - language name or code
+    """
     try:
         lang_lower = lang.lower()
         
         # Check if it's a code
-        if lang_lower in GOOGLE_LANGUAGES_TO_CODES.values():
-            # Find name by code
-            for name, code in GOOGLE_LANGUAGES_TO_CODES.items():
-                if code == lang_lower:
-                    return name
+        if lang_lower in LANGUAGES:
+            return LANGUAGES[lang_lower]
         
         # Check if it's a name
-        if lang_lower in GOOGLE_LANGUAGES_TO_CODES:
-            return GOOGLE_LANGUAGES_TO_CODES[lang_lower]
+        for code, name in LANGUAGES.items():
+            if name.lower() == lang_lower:
+                return code
         
         return f"Error: Language '{lang}' not found"
     except Exception as e:
@@ -73,8 +96,13 @@ def CodeLang(lang: str) -> str:
 
 
 def LanguageList(out: str = "screen", text: str = "") -> str:
+    """
+    Display or save list of all supported languages
+    out - "screen" or "file"
+    text - optional text to translate to each language
+    """
     try:
-        # Prepare table data
+        translator = Translator()
         table_lines = []
         
         # Header
@@ -88,11 +116,11 @@ def LanguageList(out: str = "screen", text: str = "") -> str:
             table_lines.append("=" * 50)
         
         # Data rows
-        for i, (name, code) in enumerate(GOOGLE_LANGUAGES_TO_CODES.items(), 1):
+        for i, (code, name) in enumerate(LANGUAGES.items(), 1):
             if text:
                 try:
-                    translator = GoogleTranslator(source='auto', target=code)
-                    translated = translator.translate(text)
+                    result = translator.translate(text, dest=code)
+                    translated = result.text
                     row = f"{i:<5} {name.capitalize():<15} {code:<15} {translated}"
                 except:
                     row = f"{i:<5} {name.capitalize():<15} {code:<15} [Translation error]"

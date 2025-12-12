@@ -1,2 +1,2 @@
 NAME = "Text translation"
-AUTHOR = "Muliarchuk, Група"
+AUTHOR = "Muliarchuk, КН22002б"
